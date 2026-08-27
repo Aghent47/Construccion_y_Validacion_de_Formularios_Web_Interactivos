@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad II · Formularios avanzados</title>
+    <!-- Font Awesome 6 (gratuito) para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f7 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .card {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 3rem 3rem 2.5rem 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 20, 40, 0.35),
+                        0 6px 18px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem 2.8rem;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Encabezado principal */
+        .unidad-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #1e3c5c;
+            padding-bottom: 1.8rem;
+        }
+
+        .unidad-icon {
+            background: #1e3c5c;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 30px 10px 30px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            box-shadow: 0 8px 14px rgba(26, 67, 113, 0.25);
+            flex-shrink: 0;
+        }
+
+        .unidad-titulo {
+            flex: 1;
+        }
+
+        .unidad-titulo h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #0a1e2f;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .unidad-titulo h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #2a4e6e;
+            background: rgba(30, 60, 92, 0.08);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 0.3rem;
+            letter-spacing: 0.3px;
+        }
+
+        .unidad-titulo .subtitulo {
+            font-size: 1rem;
+            font-weight: 300;
+            color: #1f4970;
+            margin-top: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .unidad-titulo .subtitulo i {
+            color: #2b6a9e;
+        }
+
+        /* Grid de información */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.2rem;
+        }
+
+        @media (max-width: 700px) {
+            .card {
+                padding: 1.8rem;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+            .unidad-titulo h1 {
+                font-size: 1.8rem;
+            }
+            .unidad-header {
+                gap: 0.8rem;
+            }
+        }
+
+        /* Tarjetas internas */
+        .topic-card {
+            background: white;
+            border-radius: 2rem 1.2rem 2rem 1.2rem;
+            padding: 1.8rem 1.8rem 2rem 1.8rem;
+            box-shadow: 0 10px 20px -8px rgba(0, 32, 64, 0.08);
+            border: 1px solid #e7edf4;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(18, 52, 86, 0.15);
+            border-color: #b8d0e5;
+        }
+
+        .topic-card .card-icon {
+            background: #e5eef8;
+            width: 54px;
+            height: 54px;
+            border-radius: 20px 8px 20px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #14476b;
+            margin-bottom: 1.2rem;
+        }
+
+        .topic-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0c2b44;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 2px dashed #cbdbe9;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .topic-card h3 i {
+            color: #2d6d9b;
+            font-size: 1.3rem;
+        }
+
+        .topic-card p {
+            color: #1d3f5a;
+            line-height: 1.6;
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .topic-card ul {
+            list-style: none;
+            padding-left: 0.2rem;
+        }
+
+        .topic-card ul li {
+            padding: 0.45rem 0 0.45rem 1.8rem;
+            position: relative;
+            color: #1a3d59;
+            font-size: 0.98rem;
+            border-bottom: 1px solid #eff4fa;
+        }
+
+        .topic-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .topic-card ul li i {
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            color: #2b6a9e;
+            width: 1.4rem;
+            text-align: center;
+        }
+
+        .badge-env {
+            display: inline-block;
+            background: #d6e6f5;
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #0b385b;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-env i {
+            margin-right: 0.3rem;
+        }
+
+        .form-tips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .form-tips span {
+            background: #eef5fb;
+            border-radius: 40px;
+            padding: 0.25rem 1.2rem;
+            font-size: 0.85rem;
+            color: #1b4c72;
+            border: 1px solid #d3e2f0;
+        }
+
+        .form-tips span i {
+            margin-right: 0.4rem;
+            color: #1d6b9e;
+        }
+
+        .footer-note {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.8rem;
+            border-top: 1px solid rgba(0,0,0,0.04);
+            padding-top: 1.5rem;
+            color: #2f5e81;
+            font-weight: 300;
+            flex-wrap: wrap;
+        }
+
+        .footer-note i {
+            color: #235f89;
+            font-size: 1.2rem;
+        }
+
+        .footer-note span {
+            background: #dce8f2;
+            padding: 0.1rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dotted #c5d8ea;
+            margin: 0.4rem 0 0.8rem 0;
+            opacity: 0.5;
+        }
+
+        /* Ajustes móviles */
+        @media (max-width: 450px) {
+            .unidad-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+            .topic-card h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+
+        <!-- TÍTULO PRINCIPAL: UNIDAD II -->
+        <div class="unidad-header">
+            <div class="unidad-icon">
+                <i class="fas fa-layer-group"></i>
+            </div>
+            <div class="unidad-titulo">
+                <h1>
+                    UNIDAD II
+                    <small>TRABAJO AVANZADO CON FORMULARIOS Y PÁGINAS WEB</small>
+                </h1>
+                <div class="subtitulo">
+                    <i class="fas fa-code"></i> 
+                    <span>Diseño & interacción · Experiencia de usuario</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENIDO: dos bloques (Preparación + Formularios) -->
+        <div class="info-grid">
+
+            <!-- 1. Preparación del entorno de trabajo -->
+            <div class="topic-card">
+                <div class="card-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3>
+                    <i class="fas fa-gear"></i> Preparación del entorno
+                </h3>
+                <p>
+                    <i class="fas fa-check-circle" style="color: #1f7a4b; margin-right: 6px;"></i>
+                    Configuración de herramientas modernas para desarrollo web.
+                </p>
+                <ul>
+                    <li>
+                        <i class="fas fa-folder-open"></i> 
+                        <strong>Estructura de proyectos:</strong> carpetas, assets y versionado (Git).
+                    </li>
+                    <li>
+                        <i class="fas fa-terminal"></i> 
+                        <strong>Entorno local:</strong> servidores como Live Server, XAMPP o Node.js.
+                    </li>
+                    <li>
+                        <i class="fas fa-palette"></i> 
+                        <strong>Preprocesadores & frameworks:</strong> SASS, Tailwind, Bootstrap.
+                    </li>
+                    <li>
+                        <i class="fas fa-bug"></i> 
+                        <strong>Depuración:</strong> DevTools, extensiones y linters (ESLint, Stylelint).
+                    </li>
+                </ul>
+                <div style="margin-top: 0.8rem;">
+                    <span class="badge-env"><i class="fas fa-code-branch"></i> Git + GitHub</span>
+                    <span class="badge-env" style="margin-left: 0.4rem;"><i class="fas fa-server"></i> Node / npm</span>
+                </div>
+                <hr>
+                <div style="font-size: 0.95rem; color: #1d4b6e; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                    <span><i class="fas fa-check" style="color: #1a6e45;"></i> VS Code + extensiones</span>
+                    <span><i class="fas fa-cloud"></i> Entornos cloud (Codespaces)</span>
+                </div>
+            </div>
+
+            <!-- 2. Formularios Web: diseño y distribución -->
+            <div class="topic-card">
+                <div class="card-icon">
+                    <i class="fas fa-wpforms"></i>
+                </div>
+                <h3>
+                    <i class="fas fa-edit"></i> Formularios Web
+                </h3>
+                <p>
+                    <i class="fas fa-vector-square" style="color: #1f6b9e; margin-right: 6px;"></i>
+                    Técnicas de diseño y distribución para experiencias fluidas.
+                </p>
+                <ul>
+                    <li>
+                        <i class="fas fa-object-group"></i> 
+                        <strong>Layouts adaptables:</strong> CSS Grid, Flexbox y formularios responsivos.
+                    </li>
+                    <li>
+                        <i class="fas fa-tag"></i> 
+                        <strong>Etiquetas y campos:</strong> <code>label</code>, <code>fieldset</code>, <code>input</code> semánticos.
+                    </li>
+                    <li>
+                        <i class="fas fa-mobile-alt"></i> 
+                        <strong>Diseño mobile-first:</strong> tamaños, touch targets y accesibilidad.
+                    </li>
+                    <li>
+                        <i class="fas fa-eye"></i> 
+                        <strong>Feedback visual:</strong> validación en tiempo real, mensajes de ayuda y errores.
+                    </li>
+                </ul>
+
+                <div class="form-tips">
+                    <span><i class="fas fa-arrows-left-right"></i> Grid / Flex</span>
+                    <span><i class="fas fa-universal-access"></i> ARIA</span>
+                    <span><i class="fas fa-pencil-alt"></i> Placeholders</span>
+                    <span><i class="fas fa-check-double"></i> Validación</span>
+                </div>
+                <hr>
+                <div style="display: flex; align-items: center; gap: 10px; margin-top: 0.4rem; flex-wrap: wrap;">
+                    <span style="background: #e2edf9; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.85rem;">
+                        <i class="fas fa-arrow-right"></i> <strong>Ejemplo:</strong> agrupación lógica
+                    </span>
+                    <span style="color: #1f5880;"><i class="fas fa-palette"></i> Estilos coherentes</span>
+                </div>
+                <div style="margin-top: 0.8rem; background: #e9f2fa; border-radius: 30px; padding: 0.4rem 1.2rem; display: inline-block;">
+                    <i class="fas fa-code" style="margin-right: 6px;"></i> 
+                    <span style="font-weight: 500;">distribución con CSS moderno</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Pie / nota adicional con iconos -->
+        <div class="footer-note">
+            <i class="fas fa-laptop-code"></i>
+            <span><i class="far fa-clock"></i> Enfoque práctico</span>
+            <span><i class="fas fa-mouse-pointer"></i> UI / UX</span>
+            <span><i class="fas fa-check-circle" style="color: #1b7e4b;"></i> Buenas prácticas</span>
+            <i class="fas fa-arrow-right" style="margin-left: auto; opacity: 0.6;"></i>
+            <span style="background: transparent; padding: 0; font-weight: 400;">Unidad II · 2026</span>
+        </div>
+
+    </div>
+    <!-- pequeño detalle: "hover" sutil en los iconos -->
+</body>
+</html>
